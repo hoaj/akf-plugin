@@ -1,8 +1,8 @@
 ---
 name: akf
-description: Use when the user or a job wants AKF's available rental homes in Denmark (https://akf.as/boliglejemaal): address, postcode, city, building, type, rooms, size, monthly rent, move-in date, coordinates, photo and link. Reserved and let homes are left out. Read only, no login.
+description: Use when the user or a job wants AKF's available rental homes in Denmark (https://akf.as/boliglejemaal): address, postcode, city, building, type, rooms, size, monthly rent, move-in date, whether pets are allowed, coordinates, photo and link. Reserved and let homes are left out. Read only, no login.
 ---
-<!-- version: 0.1.0 -->
+<!-- version: 0.1.1 -->
 
 # akf
 
@@ -16,7 +16,7 @@ description: Use when the user or a job wants AKF's available rental homes in De
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `akf home list` |  | AKF's available rental homes in Denmark (reserved and let homes left out): address, postcode, city, building, type, rooms, size, rent, move-in date, coordinates, photo and link |
+| `akf home list` |  | AKF's available rental homes in Denmark (reserved and let homes left out): address, postcode, city, building, type, rooms, size, rent, move-in date, pets allowed, coordinates, photo and link |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.

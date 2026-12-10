@@ -12,7 +12,7 @@ const TYPES: Record<string, string> = { APARTMENT: "Lejlighed", TOWN_HOUSE: "Ræ
 export default defineCommand({
   name: "home list",
   summary:
-    "AKF's available rental homes in Denmark (reserved and let homes left out): address, postcode, city, building, type, rooms, size, rent, move-in date, coordinates, photo and link",
+    "AKF's available rental homes in Denmark (reserved and let homes left out): address, postcode, city, building, type, rooms, size, rent, move-in date, pets allowed, coordinates, photo and link",
   args: z.object({}),
   uses: [refreshNonce, listProperties],
   output: z.object({
@@ -29,6 +29,7 @@ export default defineCommand({
         areaM2: z.number().positive(),
         rentDKK: z.number().positive(),
         availableFrom: z.string().nullable(),
+        petsAllowed: z.boolean(),
         latitude: z.number().nullable(),
         longitude: z.number().nullable(),
         imageUrl: z.string().nullable(),
@@ -38,10 +39,15 @@ export default defineCommand({
   run: async (_args, { call }) => {
     const { data: { nonce } } = await call(refreshNonce, {});
     const { data } = await call(listProperties, { nonce });
+    // AKF states for every home whether pets are allowed; the list gives it only through its filter.
+    const { data: pets } = await call(listProperties, { nonce, petsAllowed: true });
     // One page must hold the whole list: a list cut short would read as homes that were let.
-    if (data.results.length < data.total_count) {
-      throw new Error(`the list answered ${data.results.length} of ${data.total_count} homes in one page`);
+    for (const list of [data, pets]) {
+      if (list.results.length < list.total_count) {
+        throw new Error(`the list answered ${list.results.length} of ${list.total_count} homes in one page`);
+      }
     }
+    const petsAllowed = new Set(pets.results.map((r) => r.id));
     const buildings = new Map(data.markers.map((m) => [m.id, m]));
     return {
       homes: data.results
@@ -61,6 +67,7 @@ export default defineCommand({
             areaM2: r.size!,
             rentDKK: r.price!,
             availableFrom: /^\d{4}-\d{2}-\d{2}$/.test(r.available_from ?? "") ? r.available_from : null,
+            petsAllowed: petsAllowed.has(r.id),
             latitude: building?.lat ?? null,
             longitude: building?.lng ?? null,
             imageUrl: r.image || null,
