@@ -11,7 +11,8 @@ export default defineOperation({
     method: "POST",
     path: "/wp-admin/admin-ajax.php",
     bodyType: "form",
-    // Every home in one page, newest first, as the grid's first load asks (it asks for 8).
+    // Every home in one page, newest first, as the grid's first load asks (it asks for 8). With
+    // petsAllowed, only the homes that allow pets, as the grid's "Husdyr tilladt" filter asks.
     body: (v) => ({
       action: "akf_residential_properties_grid_filter",
       nonce: v.nonce,
@@ -20,9 +21,10 @@ export default defineOperation({
       per_page: 500,
       offset: 0,
       sort: "newest",
+      ...(v.petsAllowed ? { pets_allowed: 1 } : {}),
     }),
   },
-  variables: z.object({ nonce: z.string().min(1) }),
+  variables: z.object({ nonce: z.string().min(1), petsAllowed: z.boolean().optional() }),
   response: z.object({
     data: z.object({
       total_count: z.number(),

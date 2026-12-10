@@ -1,7 +1,7 @@
 {
   "name": "akf",
   "description": "Read AKF's public list of available rental homes.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "hoaj"
   },
