@@ -1,0 +1,16 @@
+{
+  "name": "akf",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "Read AKF's public list of available rental homes."
+  },
+  "plugins": [
+    {
+      "name": "akf",
+      "source": "./",
+      "description": "Read AKF's public list of available rental homes."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "akf",
+  "description": "Read AKF's public list of available rental homes.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hoaj"
+  },
+  "repository": "https://github.com/hoaj/akf-plugin",
+  "keywords": [
+    "akf"
+  ],
+  "skills": [
+    "./skills/akf",
+    "./skills/akf-deploy",
+    "./skills/akf-feedback"
+  ]
+}
